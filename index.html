@@ -5,38 +5,73 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f6b5c">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://firestore.googleapis.com; base-uri 'none'; form-action 'none'">
 <title>العمارة 09</title>
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 </head>
 <body>
-<main id="main">
-  <header class="top">
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">تتبع مالية العمارة</p>
     <h1>العمارة 09</h1>
-    <p class="muted" id="sub">كنجيب المعلومات…</p>
-  </header>
+    <p class="sub" id="sub">كنجيب المعلومات…</p>
+  </div>
+</header>
+<main class="wrap" id="main">
   <p class="notice" id="error" hidden></p>
   <div id="content" hidden>
-    <section class="card" aria-labelledby="ownTitle">
-      <h2 id="ownTitle">حساب شقتكم</h2>
-      <p class="status" id="status"></p>
-      <dl class="figures" id="owed"></dl>
-      <div class="scroll"><table class="grid" id="grid"></table></div>
+
+    <section class="card own" aria-labelledby="ownTitle">
+      <div class="card-head">
+        <h2 id="ownTitle">حساب شقتكم</h2>
+        <span class="pill" id="status"></span>
+      </div>
+      <div class="own-main">
+        <div class="big">
+          <span class="label" id="totalLabel"></span>
+          <strong id="total"></strong>
+        </div>
+        <dl class="lines" id="owed"></dl>
+      </div>
+      <div class="tiles small" id="ownKpis"></div>
     </section>
-    <section class="card" aria-labelledby="cashTitle">
-      <h2 id="cashTitle">صندوق العمارة</h2>
-      <dl class="figures" id="cash"></dl>
-      <div class="scroll"><table id="months"></table></div>
+
+    <section class="card" aria-labelledby="histTitle">
+      <div class="card-head">
+        <h2 id="histTitle">سجل الأداء ديال شقتكم</h2>
+        <p class="legend"><span class="k p">✓</span> خالص <span class="k m">×</span> باقي ما خالصش <span class="k c">×</span> ما خالصش، ما داخلش في الدين <span class="k n">·</span> ما مستحقش</p>
+      </div>
+      <div class="scroll"><table class="history" id="history"></table></div>
     </section>
-    <section class="card" aria-labelledby="expTitle">
-      <h2 id="expTitle">المصاريف</h2>
-      <div class="scroll"><table id="expenses"></table></div>
+
+    <h2 class="section-title">وضعية العمارة</h2>
+    <div class="tiles" id="kpis"></div>
+
+    <section class="card" aria-labelledby="monthsTitle">
+      <div class="card-head">
+        <h2 id="monthsTitle"></h2>
+        <p class="legend"><span class="sw inc"></span> المداخيل <span class="sw exp"></span> المصاريف</p>
+      </div>
+      <div class="chart" id="monthsChart"></div>
+      <p class="tip" id="monthsTip" aria-live="polite"></p>
+      <details><summary>الأرقام بالتفصيل</summary><div class="scroll"><table id="months"></table></div></details>
     </section>
+
+    <section class="card" aria-labelledby="catTitle">
+      <div class="card-head"><h2 id="catTitle"></h2></div>
+      <div id="cats"></div>
+      <details><summary>كل المصاريف</summary><div class="scroll"><table id="expenses"></table></div></details>
+    </section>
+
     <section class="card" aria-labelledby="yearsTitle">
-      <h2 id="yearsTitle">السنوات السابقة</h2>
-      <div class="scroll"><table id="years"></table></div>
+      <div class="card-head"><h2 id="yearsTitle">الصندوق في آخر كل سنة</h2></div>
+      <div class="chart" id="yearsChart"></div>
+      <p class="tip" id="yearsTip" aria-live="polite"></p>
+      <details><summary>الأرقام بالتفصيل</summary><div class="scroll"><table id="years"></table></div></details>
     </section>
+
     <p class="muted small" id="updated"></p>
   </div>
   <p class="muted small">هذا الرابط خاص بشقتكم. ما تصيفطوهش لحد. إلا ضاع ولا وصل لشي واحد آخر، طلبو من السانديك رابط جديد.</p>
