@@ -1,4 +1,4 @@
-/* Residents' page: the link carries the apartment's secret key after #k=, which never reaches the web server.
+/* Residents' page: the link carries the apartment's secret key after #, which never reaches the web server.
    It reads one Firestore document, views/<key>, published from the syndic's phone app (residentView, v2). */
 'use strict';
 const PROJECT = 'imm09-350e1';
@@ -205,8 +205,8 @@ function render(v) {
 }
 
 async function load() {
-  const key = new URLSearchParams(location.hash.slice(1)).get('k') || '';
-  if (!/^[A-Za-z0-9_-]{22}$/.test(key)) return fail('هذا الرابط ناقص. حلو الرابط اللي وصلكم من السانديك في واتساب.');
+  const key = location.hash.slice(1).replace(/^k=/, ''); // #<key>; #k=<key> was the first form
+  if (!/^([A-Za-z0-9_-]{12}|[A-Za-z0-9_-]{22})$/.test(key)) return fail('هذا الرابط ناقص. حلو الرابط اللي وصلكم من السانديك في واتساب.');
   let v;
   try {
     const r = await fetch('https://firestore.googleapis.com/v1/projects/' + PROJECT + '/databases/(default)/documents/views/' + key + '?key=' + API_KEY,
