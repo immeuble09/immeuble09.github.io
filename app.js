@@ -86,3 +86,4 @@ async function load() {
   }
 }
 if (PROJECT) load(); else fail('الموقع مازال ما تربطش.');
+addEventListener('hashchange', () => location.reload()); // another apartment's link pasted into an open page
