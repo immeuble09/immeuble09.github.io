@@ -43,6 +43,11 @@ h2{margin:0;font-size:17px}
 .neg{color:var(--crit)}
 .ok{color:var(--ok)}
 
+.this-month{margin:-4px 0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-weight:600}
+.this-month b{display:inline-block;padding:3px 12px;border-radius:999px;font-size:14px}
+.this-month b.ok{background:var(--ok-bg);color:var(--ok)}
+.this-month b.no{background:var(--crit-bg);color:var(--crit)}
+.this-month small{flex-basis:100%;font-weight:400;font-size:13px;color:var(--ink-2)}
 .own-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;align-items:start}
 .big{background:var(--surface-2);border-radius:12px;padding:14px 16px}
 .big .label{display:block;font-size:13px;color:var(--ink-2)}

@@ -164,6 +164,13 @@ function render(v) {
   if (o.door) line('الباقي من مساهمة الباب', o.door);
   $('owed').replaceChildren(...owed);
 
+  /* this month at a glance; a summary from an earlier month says so */
+  const now = new Date(), nowY = now.getFullYear(), nowM = now.getMonth() + 1, stale = nowY * 12 + nowM > b.year * 12 + b.month;
+  const here = o.years.find(r => r.y === nowY), c = here ? here.fee[nowM - 1] : null;
+  $('thisMonth').replaceChildren(MONTHS[nowM - 1] + ' ' + nowY + ':',
+    c === 'p' ? h('b', { class: 'ok', text: '✓ خالص' }) : c === 'n' && !stale ? h('b', { class: 'ok', text: '· ما كيتحسبش' }) : h('b', { class: 'no', text: '× ما زال ما خالصش' }),
+    stale && c !== 'p' ? h('small', { text: 'آخر معلومات وصلات من السانديك ديال ' + MONTHS[b.month - 1] + ' ' + b.year + '. إلا خلصتو هاد الشهر غادي يبان ملي يسجلو.' }) : null);
+
   const cells = o.years.flatMap(r => r.fee.map((c, i) => [c, r.y, i + 1])).filter(([c, yy, m]) => c === 'p' || c === 'c' || (c === 'm' && !(yy === b.year && m > b.month)));
   const paid = cells.filter(x => x[0] === 'p').length;
   const cur = o.years.find(r => r.y === b.year);
