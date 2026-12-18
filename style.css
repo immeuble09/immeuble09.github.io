@@ -1,0 +1,32 @@
+:root{
+  --bg:#F1F5F3;--surface:#FFFFFF;--surface-2:#E7EEEA;--ink:#14302A;--ink-2:#465C55;--ink-3:#65796F;--line:#D3DDD8;
+  --accent:#0E6F60;--ok:#1B6E3F;--ok-bg:#DFF2E5;--adv:#1C5AA0;--adv-bg:#E1ECF9;--warn:#7A5600;--warn-bg:#FAEFC8;--crit:#AB231B;--crit-bg:#FAE3E0;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0E1A17;--surface:#15241F;--surface-2:#1E302A;--ink:#E6F0EC;--ink-2:#AFC2BB;--ink-3:#8DA299;--line:#2C423B;
+  --accent:#4CC2AB;--ok:#7FD9A0;--ok-bg:#16382A;--adv:#8FBDF2;--adv-bg:#172E49;--warn:#EBC865;--warn-bg:#3A2E0D;--crit:#F5A79F;--crit-bg:#451B18;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tahoma,"Segoe UI","Noto Sans Arabic",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:16px}
+h1{margin:0;font-size:28px;color:var(--accent)}
+h2{margin:0 0 12px;font-size:18px}
+p{margin:0}
+.muted{color:var(--ink-3)}
+.small{font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.notice{background:var(--crit-bg);color:var(--crit);border-radius:12px;padding:14px}
+.status{display:inline-block;border-radius:999px;padding:4px 14px;font-weight:600;margin-bottom:12px}
+.s-ok{background:var(--ok-bg);color:var(--ok)}.s-adv{background:var(--adv-bg);color:var(--adv)}
+.s-warn{background:var(--warn-bg);color:var(--warn)}.s-crit{background:var(--crit-bg);color:var(--crit)}
+.figures{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0 0 12px}
+.figures dt{color:var(--ink-2)}.figures dd{margin:0;font-weight:600;text-align:left}
+.figures .total{border-top:1px solid var(--line);padding-top:6px}
+.figures .note{grid-column:1/-1;color:var(--ink-3);font-size:14px;margin-top:-4px}
+.neg{color:var(--crit)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--ink-2);font-weight:600;background:var(--surface-2)}
+td.num{text-align:left}
+.grid td,.grid th{text-align:center;padding:6px 4px}
+.paid{color:var(--ok);font-weight:700}.miss{color:var(--crit);font-weight:700}

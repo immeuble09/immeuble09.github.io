@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://firestore.googleapis.com; base-uri 'none'; form-action 'none'">
+<title>العمارة 09</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<main id="main">
+  <header class="top">
+    <h1>العمارة 09</h1>
+    <p class="muted" id="sub">كنجيب المعلومات…</p>
+  </header>
+  <p class="notice" id="error" hidden></p>
+  <div id="content" hidden>
+    <section class="card" aria-labelledby="ownTitle">
+      <h2 id="ownTitle">حساب شقتكم</h2>
+      <p class="status" id="status"></p>
+      <dl class="figures" id="owed"></dl>
+      <div class="scroll"><table class="grid" id="grid"></table></div>
+    </section>
+    <section class="card" aria-labelledby="cashTitle">
+      <h2 id="cashTitle">صندوق العمارة</h2>
+      <dl class="figures" id="cash"></dl>
+      <div class="scroll"><table id="months"></table></div>
+    </section>
+    <section class="card" aria-labelledby="expTitle">
+      <h2 id="expTitle">المصاريف</h2>
+      <div class="scroll"><table id="expenses"></table></div>
+    </section>
+    <section class="card" aria-labelledby="yearsTitle">
+      <h2 id="yearsTitle">السنوات السابقة</h2>
+      <div class="scroll"><table id="years"></table></div>
+    </section>
+    <p class="muted small" id="updated"></p>
+  </div>
+  <p class="muted small">هذا الرابط خاص بشقتكم. ما تصيفطوهش لحد. إلا ضاع ولا وصل لشي واحد آخر، طلبو من السانديك رابط جديد.</p>
+</main>
+</body>
+</html>
